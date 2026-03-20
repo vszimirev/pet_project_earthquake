@@ -20,7 +20,7 @@ ACCESS_KEY = Variable.get("access_key")
 SECRET_KEY = Variable.get("secret_key")
 
 # Airflow Variables
-START_DATE = Variable.get("start_date", default_var="2026-01-01")
+START_DATE = Variable.get("download_start_date", default_var="2026-01-01")
 
 LONG_DESCRIPTION = """
 # LONG DESCRIPTION
