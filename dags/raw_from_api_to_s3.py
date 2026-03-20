@@ -19,6 +19,9 @@ SOURCE = "earthquake"
 ACCESS_KEY = Variable.get("access_key")
 SECRET_KEY = Variable.get("secret_key")
 
+# Airflow Variables
+START_DATE = Variable.get("raw_from_api_to_s3_start_date", default_var="2026-01-01")
+
 LONG_DESCRIPTION = """
 # LONG DESCRIPTION
 """
@@ -27,7 +30,7 @@ SHORT_DESCRIPTION = "SHORT DESCRIPTION"
 
 args = {
     "owner": OWNER,
-    "start_date": pendulum.datetime(2026, 1, 1, tz="Europe/Moscow"),
+    "start_date": pendulum.parse(START_DATE, tz="Europe/Moscow"),
     "catchup": True,
     "retries": 3,
     "retry_delay": pendulum.duration(hours=1),
