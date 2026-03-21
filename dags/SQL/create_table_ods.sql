@@ -1,0 +1,25 @@
+CREATE TABLE IF NOT EXISTS dwh_postgres_db.ods.fct_earthquake
+(
+    time TIMESTAMP,
+    latitude DOUBLE PRECISION,
+    longitude DOUBLE PRECISION,
+    depth DOUBLE PRECISION,
+    mag DOUBLE PRECISION,
+    mag_type VARCHAR,
+    nst INTEGER,
+    gap DOUBLE PRECISION,
+    dmin DOUBLE PRECISION,
+    rms DOUBLE PRECISION,
+    net VARCHAR,
+    id VARCHAR,
+    updated TIMESTAMP,
+    place VARCHAR,
+    type VARCHAR,
+    horizontal_error DOUBLE PRECISION,
+    depth_error DOUBLE PRECISION,
+    mag_error DOUBLE PRECISION,
+    mag_nst INTEGER,
+    status VARCHAR,
+    location_source VARCHAR,
+    mag_source VARCHAR
+);
