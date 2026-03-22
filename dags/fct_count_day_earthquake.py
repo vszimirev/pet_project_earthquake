@@ -1,5 +1,6 @@
 import pendulum
 from airflow import DAG
+from airflow.models import Variable
 from airflow.operators.empty import EmptyOperator
 from airflow.providers.common.sql.operators.sql import SQLExecuteQueryOperator
 from airflow.sensors.external_task import ExternalTaskSensor
@@ -17,6 +18,9 @@ TARGET_TABLE = "fct_count_day_earthquake"
 # DWH
 PG_CONNECT = "postgres_dwh"
 
+# Airflow Variables
+DOWNLOAD_START_DATE = Variable.get("download_start_date", default_var="2026-01-01")
+
 LONG_DESCRIPTION = """
 # LONG DESCRIPTION
 """
@@ -25,7 +29,7 @@ SHORT_DESCRIPTION = "SHORT DESCRIPTION"
 
 args = {
     "owner": OWNER,
-    "start_date": pendulum.datetime(2026, 1, 1, tz="Europe/Moscow"),
+    "start_date": pendulum.parse(DOWNLOAD_START_DATE, tz="Europe/Moscow"),
     "catchup": True,
     "retries": 3,
     "retry_delay": pendulum.duration(hours=1),
