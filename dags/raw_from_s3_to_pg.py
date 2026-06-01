@@ -21,7 +21,7 @@ TARGET_TABLE = "fct_earthquake"
 
 # Пути к SQL-файлам
 BASE_DIR = Path(__file__).resolve().parent
-SQL_DIR = BASE_DIR / "sql"
+SQL_DIR = BASE_DIR / "SQL"
 CREATE_SCHEMAS_SQL_PATH = SQL_DIR / "create_schemas.sql"
 CREATE_TABLE_SQL_PATH = SQL_DIR / "create_table_ods.sql"
 
